@@ -39,11 +39,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
           </h1>
           <p className={styles.heroSubtitle}>
             Encontre os melhores projetos, templates e sistemas para impulsionar seu negócio.
-            Feito com Next.js, Prisma e muito ❤️.
+            Feito com Next.js, Prisma e muito carinho.
           </p>
           <div className={styles.heroActions}>
             <Link href="#produtos" className={styles.btnPrimary}>Explorar Produtos</Link>
-            <Link href="/admin" className={styles.btnSecondary}>Área do Admin</Link>
           </div>
         </div>
       </section>

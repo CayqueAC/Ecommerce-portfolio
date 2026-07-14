@@ -29,6 +29,12 @@ export default async function ProductDetails({ params }: { params: Promise<{ id:
     notFound();
   }
 
+  // Incrementar contador de visualizações
+  await prisma.product.update({
+    where: { id },
+    data: { views: { increment: 1 } }
+  }).catch(e => console.error("Erro ao incrementar views:", e));
+
   const breadcrumbItems = [
     ...(product.category ? [{ label: product.category.name, href: `/?category=${product.category.slug}` }] : []),
     { label: product.name }

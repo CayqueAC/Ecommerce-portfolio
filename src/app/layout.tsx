@@ -25,7 +25,7 @@ export default async function RootLayout({
     <html lang="pt-BR">
       <body className={inter.className}>
         <Providers>
-          <Header user={session?.user || null} />
+          <Header />
           <main style={{ minHeight: 'calc(100vh - 200px)' }}>
             {children}
           </main>

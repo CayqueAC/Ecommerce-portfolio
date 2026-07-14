@@ -64,3 +64,101 @@
   background-color: var(--primary-hover);
   transform: translateY(-1px);
 }
+
+/* Badge do carrinho */
+.badge {
+  background-color: var(--primary);
+  color: white;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  margin-left: 0.25rem;
+}
+
+/* Dropdown de Perfil */
+.profileContainer {
+  position: relative;
+  display: inline-block;
+}
+
+.avatarBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.avatarBtn:hover {
+  background-color: var(--primary-hover);
+  transform: scale(1.05);
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 220px;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.dropdownHeader {
+  padding: 0.5rem 1rem;
+}
+
+.dropdownName {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdownEmail {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background-color: var(--border);
+  margin: 0.5rem 0;
+}
+
+.dropdownItem {
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  width: 100%;
+}
+
+.dropdownItem:hover {
+  background-color: var(--surface-hover);
+  color: var(--primary);
+}
+
+.signOutBtn {
+  color: #ef4444 !important;
+}
+
+.signOutBtn:hover {
+  background-color: #fef2f2;
+}

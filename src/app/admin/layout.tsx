@@ -11,8 +11,8 @@ export default async function AdminLayout({
 }) {
   const session = await getServerSession(authOptions);
 
-  if (!session) {
-    redirect("/login");
+  if (!session || session.user.role !== "ADMIN") {
+    redirect("/");
   }
 
   return (
@@ -24,7 +24,9 @@ export default async function AdminLayout({
         </div>
         <nav className={styles.sidebarNav}>
           <Link href="/admin" className={styles.navLink}>Dashboard</Link>
+          <Link href="/admin/products" className={styles.navLink}>Produtos</Link>
           <Link href="/admin/products/new" className={styles.navLink}>+ Novo Produto</Link>
+          <Link href="/admin/products/import" className={styles.navLink}>Importar via CSV</Link>
           <Link href="/" className={styles.navLink}>Ir para a Loja</Link>
         </nav>
       </aside>
