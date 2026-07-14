@@ -1,0 +1,244 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.name {
+  font-size: 1.8rem;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.email {
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.badges {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.badge {
+  background-color: var(--surface-hover);
+  color: var(--text-muted);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+}
+
+.securityLink {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ef4444;
+  background-color: #fee2e2;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s ease;
+}
+
+.securityLink:hover {
+  background-color: #fca5a5;
+}
+
+.navLink {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: rgba(59, 130, 246, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s ease;
+}
+
+.navLink:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+}
+
+.ordersSection h2 {
+  font-size: 1.5rem;
+  color: var(--text-main);
+  margin-bottom: 1.5rem;
+}
+
+.emptyOrders {
+  text-align: center;
+  padding: 4rem;
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border);
+}
+
+.emptyOrders p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.btnPrimary {
+  display: inline-block;
+  background-color: var(--primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.btnPrimary:hover {
+  background-color: var(--primary-hover);
+}
+
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.orderCard {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background-color: var(--surface-hover);
+  border-bottom: 1px solid var(--border);
+}
+
+.orderDate {
+  font-weight: 600;
+  color: var(--text-main);
+  margin-right: 1rem;
+}
+
+.orderId {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.orderStatus {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.statusBadge {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pending {
+  background-color: #fef3c7;
+  color: #d97706;
+}
+
+.paid {
+  background-color: #d1fae5;
+  color: #059669;
+}
+
+.shipped {
+  background-color: #dbeafe;
+  color: #2563eb;
+}
+
+.delivered {
+  background-color: #e0e7ff;
+  color: #4f46e5;
+}
+
+.orderTotal {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 1.1rem;
+}
+
+.orderItems {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.itemImageContainer {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--surface-hover);
+}
+
+.itemImage {
+  object-fit: cover;
+}
+
+.itemPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.itemInfo {
+  flex: 1;
+}
+
+.itemInfo h4 {
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.itemInfo p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.itemPrice {
+  font-weight: 600;
+  color: var(--text-main);
+}
