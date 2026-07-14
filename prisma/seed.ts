@@ -19,24 +19,24 @@ async function main() {
 
   const store = await prisma.store.create({
     data: {
-      name: 'Main Store',
-      description: 'The official marketplace store',
+      name: 'Minha Loja Principal',
+      description: 'A loja oficial do marketplace',
       ownerId: admin.id
     }
   });
 
   const catTech = await prisma.category.create({
-    data: { name: 'Technology', slug: 'technology' }
+    data: { name: 'Tecnologia', slug: 'tecnologia' }
   });
 
   const catFashion = await prisma.category.create({
-    data: { name: 'Fashion', slug: 'fashion' }
+    data: { name: 'Moda', slug: 'moda' }
   });
 
   await prisma.product.create({
     data: {
-      name: 'Management System (SaaS)',
-      description: 'A complete ERP for small businesses.',
+      name: 'Sistema de Gestão (SaaS)',
+      description: 'Um ERP completo para pequenas empresas.',
       price: 999.00,
       stock: 10,
       imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2070',
@@ -47,8 +47,8 @@ async function main() {
 
   const tshirt = await prisma.product.create({
     data: {
-      name: 'Premium Basic T-Shirt',
-      description: '100% Egyptian cotton t-shirt.',
+      name: 'Camisa Básica Premium',
+      description: 'Camiseta 100% algodão egípcio.',
       price: 89.90,
       stock: 50,
       imageUrl: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=2080',
@@ -59,8 +59,8 @@ async function main() {
 
   await prisma.productVariation.createMany({
     data: [
-      { productId: tshirt.id, color: 'Black', size: 'M', stock: 25 },
-      { productId: tshirt.id, color: 'Black', size: 'L', stock: 25 }
+      { productId: tshirt.id, color: 'Preto', size: 'M', stock: 25 },
+      { productId: tshirt.id, color: 'Preto', size: 'G', stock: 25 }
     ]
   });
 

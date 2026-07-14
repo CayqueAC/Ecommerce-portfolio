@@ -36,20 +36,20 @@ export default async function ProfilePage() {
           <p className={styles.email}>{session.user.email}</p>
           <div className={styles.badges}>
             <span className={styles.badge}>{session.user.role}</span>
-            <Link href="/profile/addresses" className={styles.navLink}>My Addresses</Link>
-            <Link href="/profile/wishlist" className={styles.navLink}>Wishlist</Link>
-            <Link href="/profile/security" className={styles.securityLink}>Set up 2FA</Link>
+            <Link href="/profile/addresses" className={styles.navLink}>Meus Endereços</Link>
+            <Link href="/profile/wishlist" className={styles.navLink}>Lista de Desejos</Link>
+            <Link href="/profile/security" className={styles.securityLink}>Configurar 2FA</Link>
           </div>
         </div>
       </div>
 
       <div className={styles.ordersSection}>
-        <h2>My Orders</h2>
+        <h2>Meus Pedidos</h2>
         
         {orders.length === 0 ? (
           <div className={styles.emptyOrders}>
-            <p>You haven't placed any orders yet.</p>
-            <Link href="/#produtos" className={styles.btnPrimary}>Go Shopping</Link>
+            <p>Você ainda não realizou nenhum pedido.</p>
+            <Link href="/#produtos" className={styles.btnPrimary}>Ir às Compras</Link>
           </div>
         ) : (
           <div className={styles.ordersList}>
@@ -58,7 +58,7 @@ export default async function ProfilePage() {
                 <div className={styles.orderHeader}>
                   <div>
                     <span className={styles.orderDate}>
-                      {new Intl.DateTimeFormat('en-US').format(order.createdAt)}
+                      {new Intl.DateTimeFormat('pt-BR').format(order.createdAt)}
                     </span>
                     <span className={styles.orderId}># {order.id.slice(-8).toUpperCase()}</span>
                   </div>
@@ -67,7 +67,7 @@ export default async function ProfilePage() {
                       {order.status}
                     </span>
                     <span className={styles.orderTotal}>
-                      {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(order.total)}
+                      {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(order.total)}
                     </span>
                   </div>
                 </div>
@@ -79,15 +79,15 @@ export default async function ProfilePage() {
                         {item.product.imageUrl ? (
                           <Image src={item.product.imageUrl} alt={item.product.name} fill className={styles.itemImage} />
                         ) : (
-                          <div className={styles.itemPlaceholder}>No img</div>
+                          <div className={styles.itemPlaceholder}>Sem img</div>
                         )}
                       </div>
                       <div className={styles.itemInfo}>
                         <h4>{item.product.name}</h4>
-                        <p>Qty: {item.quantity}</p>
+                        <p>Qtd: {item.quantity}</p>
                       </div>
                       <div className={styles.itemPrice}>
-                        {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(item.price)}
+                        {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.price)}
                       </div>
                     </div>
                   ))}

@@ -1,78 +1,82 @@
-# 🛒 Portfolio Marketplace Platform
+Features
+1. Security and Authentication
+Session Management: Integrated login and registration via NextAuth.js on the server side.
 
-A complete e-commerce and marketplace platform built from scratch to demonstrate advanced Full Stack development skills. This project was architected to support everything from simple online stores to multi-vendor (multi-tenant) environments, utilizing a complex relational database, extreme optimization, and modern web best practices.
+Data Protection: Password encryption using bcrypt hashing.
 
-## 🚀 Senior Features & Highlights
+Two-Factor Authentication (2FA): Custom TOTP implementation using the speakeasy library, enabling QR Code generation and 6-digit token validation in the login flow.
 
-### 1. Secure & Advanced Authentication 🔐
-- Seamless Login and Registration using **NextAuth.js** (Server-side authentication).
-- Passwords protected and hashed via `bcrypt`.
-- **Bank-Level Security:** 100% In-House implementation of **Two-Factor Authentication (2FA)**. Users can generate a QR Code using the `speakeasy` library and enable TOTP, making their account invulnerable. The system intercepts logins and requires a 6-digit token if enabled.
+2. Data Architecture and Ecosystem
+Relational Modeling: Structured with Prisma and SQLite.
 
-### 2. Relational Ecosystem (Prisma + SQLite) 🏢
-- Highly coupled data modeling.
-- **Product Variations (SKUs):** The database understands products with distinct Sizes and Colors, ensuring granular inventory management per variation.
-- Support for multiple **Stores (Sellers)** under the same platform, opening up the architecture to act as a true Marketplace.
+SKU Management: The database supports granular product variations (such as size and color combinations) for precise inventory control.
 
-### 3. Refined E-commerce Experience 🛍️
-- **Instant Global Search (Autocomplete):** Typing in the header triggers a debounced API Route, fetching real-time product suggestions with images and prices in a highly responsive dropdown.
-- **Dynamic Cart:** A persistent, floating Cart that recognizes and separates multiple "variations" of the same product, preventing wrong color/size merges.
-- **Real Coupons:** Server Actions validate discount coupons (`PERCENTAGE` or `FIXED`) directly in the database and apply deductions dynamically.
-- **Wishlist:** Full server integration to favorite items that sync perfectly between the user's profile and the storefront.
-- **Reviews:** 1-5 star rating system protected by authentication. Average calculations are injected directly into the UI.
-- **Address Book:** Complete CRUD for user shipping locations.
+Multi-Tenant: Native support for multiple sellers operating simultaneously on the same platform.
 
-### 4. High-Performance Admin CMS 👑
-- Dashboard protected against unauthorized access.
-- Tools for rapid new product creation.
-- **Resilient CSV Importer:** A *custom-built* in-house parser designed to process entire spreadsheets, handling double quotes, ignoring malformed headers, sanitizing data, and inserting hundreds of products simultaneously using `createMany`.
+3. User Experience (E-commerce)
+Debounced Global Search: API Route that returns real-time product suggestions with images and prices through a responsive dropdown in the header.
 
-## 🛠️ Tech Stack
-- **Next.js 15 (App Router)** - Full-Stack React Framework.
-- **React 19** - High-speed UI and Client Components.
-- **Prisma (v6)** - ORM for typed modeling and safe database transactions.
-- **SQLite** - Relational database.
-- **NextAuth.js (v4)** - Session Management.
-- **bcrypt & speakeasy** - Cryptography, Hashing, and 2FA/TOTP.
-- **Vanilla CSS (CSS Modules)** - "Glassmorphism" interface built with zero heavy CSS frameworks, proving mastery of layout fundamentals, micro-animations, and dynamic variables.
+Smart Cart: Persistent cart that groups and isolates items based on their specific variations (colors/sizes).
 
-## ⚡ How to Run Locally
+Discount Engine: Coupon validation (PERCENTAGE or FIXED) directly in the database via Server Actions, with dynamic deduction at checkout.
 
-Follow these instructions to spin up the application on your machine:
+Wishlist and Reviews: Favorites system synchronized with the server and a 1 to 5-star review system protected by authentication.
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+Address Management: Complete CRUD for user shipping locations.
 
-2. Update the Database:
-   This will sync Prisma and create the SQLite `dev.db` file:
-   ```bash
-   npx prisma db push
-   npx prisma generate
-   ```
+4. Administrative Panel (CMS)
+Private Dashboard: Routes and interfaces protected by authentication and access control middlewares.
 
-3. Configure Environment Variables:
-   Create a `.env` file in the root directory and add the authentication secret and database URL:
-   ```env
-   NEXTAUTH_SECRET=your_super_strong_secret_key
-   NEXTAUTH_URL=http://localhost:3000
-   DATABASE_URL="file:./dev.db"
-   ```
+Catalog Management: Graphical interface for creating and editing products and variations.
 
-4. Run the development server:
-   ```bash
-   npm run dev
-   ```
+Batch Import via CSV: Custom parser developed to process spreadsheets, perform data cleaning, ignore incorrect headers, and execute mass insertions into the database using the createMany command.
 
-Access the system at [http://localhost:3000](http://localhost:3000).
+Tech Stack
+Next.js 15 (App Router) - Full-Stack React Framework
 
-### 🔑 Administrator Access
-The database is automatically seeded with a default admin user so you have immediate access to the control panel (where the CSV import tool, product listings, etc., are located).
+React 19 - UI and Client Components
 
-**Admin Login:**
-- **Email:** `admin@portfolio.com`
-- **Password:** `admin123`
+Prisma (v6) - ORM for typed modeling and transactions
 
----
-Built by developers, for developers! A clean, sophisticated project made for the real world. 🌟
+SQLite - Relational database
+
+NextAuth.js (v4) - Authentication Management
+
+Bcrypt & Speakeasy - Encryption and 2FA/TOTP
+
+Vanilla CSS (CSS Modules) - Custom "Glassmorphism" styling based on dynamic variables and micro-animations, with no dependency on external CSS frameworks.
+
+How to Run Locally
+Follow these instructions to initialize the application in your development environment:
+
+Install dependencies:
+
+Bash
+npm install
+Synchronize the Database:
+This command will create the dev.db SQLite file and generate Prisma types:
+
+Bash
+npx prisma db push
+npx prisma generate
+Configure Environment Variables:
+Create a .env file in the project root and add your credentials:
+
+Snippet de código
+NEXTAUTH_SECRET=your_secret_key
+NEXTAUTH_URL=http://localhost:3000
+DATABASE_URL="file:./dev.db"
+Start the development server:
+
+Bash
+npm run dev
+Access the system at http://localhost:3000.
+
+Administrator Access
+The development database is automatically populated with an administrator user for immediate access to the CMS and import tools.
+
+Email: admin@portfolio.com
+
+Password: admin123
+
+Developed by Colozzi Cayque

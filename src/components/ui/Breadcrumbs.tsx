@@ -11,7 +11,7 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
     <nav className={styles.breadcrumbs}>
       <ol className={styles.list}>
         <li className={styles.item}>
-          <Link href="/" className={styles.link}>Home</Link>
+          <Link href="/" className={styles.link}>Início</Link>
           <span className={styles.separator}>/</span>
         </li>
         {items.map((item, index) => {

@@ -28,11 +28,11 @@ export default function LoginPage() {
     if (res?.error) {
       if (res.error === "2FA_REQUIRED") {
         setShow2fa(true);
-        setError("Two-Factor Authentication required. Enter the code from your app.");
+        setError("Autenticação de Dois Fatores necessária. Digite o código do seu app.");
       } else if (res.error === "Invalid 2FA token") {
-        setError("Invalid 2FA code.");
+        setError("Código 2FA inválido.");
       } else {
-        setError("Invalid credentials.");
+        setError("Credenciais inválidas");
       }
     } else {
       router.push("/admin");
@@ -42,8 +42,8 @@ export default function LoginPage() {
   return (
     <div className={styles.container}>
       <div className={`${styles.card} glass`}>
-        <h1 className={styles.title}>Welcome back</h1>
-        <p className={styles.subtitle}>Sign in to your account to continue</p>
+        <h1 className={styles.title}>Bem-vindo de volta</h1>
+        <p className={styles.subtitle}>Faça login na sua conta para continuar</p>
         
         {error && <div className={styles.error}>{error}</div>}
         
@@ -62,7 +62,7 @@ export default function LoginPage() {
           </div>
           
           <div className={styles.inputGroup}>
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">Senha</label>
             <input
               type="password"
               id="password"
@@ -76,7 +76,7 @@ export default function LoginPage() {
           
           {show2fa && (
             <div className={styles.inputGroup} style={{ animation: "slideUp 0.3s ease" }}>
-              <label htmlFor="token">2FA Code (Google Authenticator)</label>
+              <label htmlFor="token">Código 2FA (Google Authenticator)</label>
               <input
                 type="text"
                 id="token"
@@ -91,12 +91,12 @@ export default function LoginPage() {
           )}
           
           <button type="submit" className={styles.submitBtn}>
-            Sign In
+            Entrar
           </button>
         </form>
         
         <div className={styles.footer}>
-          Don't have an account? <Link href="/register">Register</Link>
+          Não tem uma conta? <Link href="/register">Cadastre-se</Link>
         </div>
       </div>
     </div>

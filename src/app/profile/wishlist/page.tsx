@@ -19,13 +19,13 @@ export default async function WishlistPage() {
 
   return (
     <div className={styles.container}>
-      <Link href="/profile" className={styles.backLink}>&larr; Back to Profile</Link>
-      <h1 className={styles.title}>My Wishlist</h1>
+      <Link href="/profile" className={styles.backLink}>&larr; Voltar ao Perfil</Link>
+      <h1 className={styles.title}>Minha Lista de Desejos</h1>
 
       {wishlistItems.length === 0 ? (
         <div className={styles.empty}>
-          <p>You haven't added any products to your wishlist yet.</p>
-          <Link href="/" className={styles.btnPrimary}>Explore Products</Link>
+          <p>Você ainda não favoritou nenhum produto.</p>
+          <Link href="/" className={styles.btnPrimary}>Explorar Produtos</Link>
         </div>
       ) : (
         <div className={styles.grid}>
@@ -35,7 +35,7 @@ export default async function WishlistPage() {
                 {product.imageUrl ? (
                   <Image src={product.imageUrl} alt={product.name} fill style={{ objectFit: 'cover' }} />
                 ) : (
-                  <div className={styles.placeholderImage}>No Image</div>
+                  <div className={styles.placeholderImage}>Sem Imagem</div>
                 )}
                 <div className={styles.wishlistBadge}>
                   <WishlistButton productId={product.id} initialIsWishlisted={true} />
@@ -44,7 +44,7 @@ export default async function WishlistPage() {
               <div className={styles.content}>
                 <h3>{product.name}</h3>
                 <p className={styles.price}>
-                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(product.price)}
+                  {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)}
                 </p>
               </div>
             </Link>

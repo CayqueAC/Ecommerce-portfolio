@@ -19,17 +19,17 @@ export default function Header({ user }: { user: any }) {
           <SearchBar />
         </div>
         <nav className={styles.nav}>
-          <Link href="/#produtos" className={styles.link}>Products</Link>
+          <Link href="/#produtos" className={styles.link}>Produtos</Link>
           <Link href="/cart" className={styles.link}>
-            Cart {totalItems > 0 && <span className={styles.badge}>{totalItems}</span>}
+            Carrinho {totalItems > 0 && <span className={styles.badge}>{totalItems}</span>}
           </Link>
           {user && user.role === 'ADMIN' && (
             <Link href="/admin" className={styles.link}>Admin</Link>
           )}
           {user ? (
-            <Link href="/profile" className={styles.btnPrimary}>My Account</Link>
+            <Link href="/profile" className={styles.btnPrimary}>Minha Conta</Link>
           ) : (
-            <Link href="/login" className={styles.btnPrimary}>Sign In</Link>
+            <Link href="/login" className={styles.btnPrimary}>Entrar</Link>
           )}
         </nav>
       </div>

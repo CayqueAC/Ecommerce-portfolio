@@ -9,9 +9,9 @@ export async function validateCoupon(code: string) {
     where: { code }
   });
 
-  if (!coupon) return { valid: false, error: "Invalid coupon or does not exist." };
-  if (!coupon.active) return { valid: false, error: "This coupon has been disabled." };
-  if (coupon.expiresAt && new Date() > coupon.expiresAt) return { valid: false, error: "This coupon has expired." };
+  if (!coupon) return { valid: false, error: "Cupom inválido ou não existe." };
+  if (!coupon.active) return { valid: false, error: "Este cupom foi desativado." };
+  if (coupon.expiresAt && new Date() > coupon.expiresAt) return { valid: false, error: "Este cupom expirou." };
 
   return { valid: true, coupon };
 }
@@ -20,7 +20,7 @@ export async function processCheckout(cartItems: any[], total: number, couponCod
   const session = await getServerSession(authOptions);
 
   if (!session) {
-    return { success: false, error: "You must be logged in to complete the purchase." };
+    return { success: false, error: "Você precisa estar logado para finalizar a compra." };
   }
 
   try {
@@ -72,6 +72,6 @@ export async function processCheckout(cartItems: any[], total: number, couponCod
     return { success: true, orderId: order.id };
   } catch (error) {
     console.error("Checkout error:", error);
-    return { success: false, error: "Error processing checkout." };
+    return { success: false, error: "Erro ao processar o checkout." };
   }
 }

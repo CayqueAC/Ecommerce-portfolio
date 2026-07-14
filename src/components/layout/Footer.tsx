@@ -7,19 +7,19 @@ export default function Footer() {
         <div className={styles.content}>
           <div>
             <h3 className={styles.title}>PortfolioMarket</h3>
-            <p className={styles.desc}>Your destination to find the best digital projects and services.</p>
+            <p className={styles.desc}>Seu destino para encontrar os melhores projetos e serviços digitais.</p>
           </div>
           <div>
-            <h4 className={styles.subtitle}>Useful Links</h4>
+            <h4 className={styles.subtitle}>Links Úteis</h4>
             <ul className={styles.links}>
-              <li><a href="/">Home</a></li>
-              <li><a href="/products">Products</a></li>
-              <li><a href="/sobre">About</a></li>
+              <li><a href="/">Início</a></li>
+              <li><a href="/products">Produtos</a></li>
+              <li><a href="/sobre">Sobre</a></li>
             </ul>
           </div>
         </div>
         <div className={styles.bottom}>
-          <p>&copy; {new Date().getFullYear()} PortfolioMarket. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} PortfolioMarket. Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>

@@ -24,12 +24,12 @@ export default async function SearchPage({
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>
-        Results for: <span>"{query}"</span>
+        Resultados para: <span>"{query}"</span>
       </h1>
 
       <div className={styles.productGrid}>
         {products.length === 0 ? (
-          <p className={styles.empty}>No products found for this term.</p>
+          <p className={styles.empty}>Nenhum produto encontrado com este termo.</p>
         ) : (
           products.map(product => (
             <Link href={`/products/${product.id}`} key={product.id} className={`${styles.productCard} glass`}>
@@ -37,7 +37,7 @@ export default async function SearchPage({
                 {product.imageUrl ? (
                   <Image src={product.imageUrl} alt={product.name} fill className={styles.image} />
                 ) : (
-                  <div className={styles.placeholderImage}>No Image</div>
+                  <div className={styles.placeholderImage}>Sem Imagem</div>
                 )}
               </div>
               <div className={styles.productInfo}>
@@ -45,7 +45,7 @@ export default async function SearchPage({
                 <p className={styles.description}>{product.description}</p>
                 <div className={styles.productFooter}>
                   <span className={styles.price}>
-                    {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(product.price)}
+                    {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)}
                   </span>
                 </div>
               </div>
