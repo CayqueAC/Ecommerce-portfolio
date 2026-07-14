@@ -19,14 +19,14 @@ export default function AddToCartButton({ product }: { product: any }) {
       imageUrl: product.imageUrl,
       variationId: selectedVariation ? selectedVariation.id : null,
     });
-    alert(`${product.name} adicionado ao carrinho!`);
+    alert(`${product.name} added to cart!`);
   };
 
   return (
     <div style={{ width: '100%' }}>
       {product.variations && product.variations.length > 0 && (
         <div style={{ marginBottom: '1.5rem' }}>
-          <h4 style={{ marginBottom: '0.5rem', color: 'var(--text-main)' }}>Escolha a variação:</h4>
+          <h4 style={{ marginBottom: '0.5rem', color: 'var(--text-main)' }}>Choose a variation:</h4>
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
             {product.variations.map((v: any) => (
               <button
@@ -65,7 +65,7 @@ export default function AddToCartButton({ product }: { product: any }) {
         transition: "background-color 0.2s ease, transform 0.1s ease",
       }}
     >
-      {(selectedVariation ? selectedVariation.stock > 0 : product.stock > 0) ? "Adicionar ao Carrinho" : "Indisponível"}
+      {(selectedVariation ? selectedVariation.stock > 0 : product.stock > 0) ? "Add to Cart" : "Unavailable"}
     </button>
     </div>
   );

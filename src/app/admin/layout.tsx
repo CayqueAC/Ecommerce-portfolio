@@ -19,13 +19,13 @@ export default async function AdminLayout({
     <div className={styles.adminContainer}>
       <aside className={styles.sidebar}>
         <div className={styles.sidebarHeader}>
-          <h2>Painel Admin</h2>
-          <p>Olá, {session.user?.name || "Admin"}</p>
+          <h2>Admin Panel</h2>
+          <p>Hello, {session.user?.name || "Admin"}</p>
         </div>
         <nav className={styles.sidebarNav}>
           <Link href="/admin" className={styles.navLink}>Dashboard</Link>
-          <Link href="/admin/products/new" className={styles.navLink}>+ Novo Produto</Link>
-          <Link href="/" className={styles.navLink}>Ir para a Loja</Link>
+          <Link href="/admin/products/new" className={styles.navLink}>+ New Product</Link>
+          <Link href="/" className={styles.navLink}>Go to Store</Link>
         </nav>
       </aside>
       <main className={styles.adminMain}>

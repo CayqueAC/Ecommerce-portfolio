@@ -71,27 +71,27 @@ export default async function ImportCSVPage() {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <Link href="/admin" className={styles.backLink}>&larr; Voltar ao Painel</Link>
-        <h1 className={styles.title}>Importação de Produtos via CSV</h1>
+        <Link href="/admin" className={styles.backLink}>&larr; Back to Panel</Link>
+        <h1 className={styles.title}>Product Import via CSV</h1>
       </div>
 
       <div className={styles.card}>
         <p className={styles.description}>
-          Faça o upload de uma planilha CSV para cadastrar vários produtos de uma vez.
+          Upload a CSV spreadsheet to register multiple products at once.
         </p>
         
         <div className={styles.alert}>
-          <strong>Formato obrigatório (cabeçalho exato):</strong><br/>
+          <strong>Required format (exact header):</strong><br/>
           <code style={{ background: '#e2e8f0', padding: '0.2rem 0.5rem', borderRadius: '4px', marginTop: '0.5rem', display: 'inline-block' }}>name,description,price,stock,imageUrl</code>
         </div>
 
         <form action={processCSV} className={styles.form}>
           <div className={styles.inputGroup}>
-            <label htmlFor="csvFile">Selecione o arquivo (.csv)</label>
+            <label htmlFor="csvFile">Select file (.csv)</label>
             <input type="file" id="csvFile" name="csvFile" accept=".csv" required className={styles.fileInput} />
           </div>
 
-          <button type="submit" className={styles.btnPrimary}>Importar Produtos</button>
+          <button type="submit" className={styles.btnPrimary}>Import Products</button>
         </form>
       </div>
     </div>

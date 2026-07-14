@@ -27,10 +27,10 @@ export default function CartPage() {
         discountAmount = res.coupon.discountValue;
       }
       setDiscount(discountAmount);
-      setCouponMessage(`Cupom aplicado! Desconto de ${res.coupon.discountType === 'PERCENTAGE' ? res.coupon.discountValue + '%' : 'R$ ' + res.coupon.discountValue}`);
+      setCouponMessage(`Coupon applied! Discount of ${res.coupon.discountType === 'PERCENTAGE' ? res.coupon.discountValue + '%' : '$ ' + res.coupon.discountValue}`);
     } else {
       setDiscount(0);
-      setCouponMessage(res.error || "Erro no cupom");
+      setCouponMessage(res.error || "Coupon error");
     }
   };
 
@@ -42,11 +42,11 @@ export default function CartPage() {
     
     if (result.success) {
       clearCart();
-      alert("Compra realizada com sucesso!");
+      alert("Purchase completed successfully!");
       router.push("/profile");
     } else {
-      alert(result.error || "Ocorreu um erro no checkout.");
-      if (result.error === "Você precisa estar logado para finalizar a compra.") {
+      alert(result.error || "An error occurred during checkout.");
+      if (result.error === "You must be logged in to complete the purchase.") {
         router.push("/login");
       }
     }
@@ -54,12 +54,12 @@ export default function CartPage() {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>Seu Carrinho</h1>
+      <h1 className={styles.title}>Your Cart</h1>
 
       {items.length === 0 ? (
         <div className={styles.empty}>
-          <p>Seu carrinho está vazio.</p>
-          <Link href="/#produtos" className={styles.btnPrimary}>Explorar Produtos</Link>
+          <p>Your cart is empty.</p>
+          <Link href="/#produtos" className={styles.btnPrimary}>Explore Products</Link>
         </div>
       ) : (
         <div className={styles.content}>
@@ -70,28 +70,28 @@ export default function CartPage() {
                   {item.imageUrl ? (
                     <Image src={item.imageUrl} alt={item.name} fill className={styles.image} />
                   ) : (
-                    <div className={styles.placeholderImage}>Sem img</div>
+                    <div className={styles.placeholderImage}>No img</div>
                   )}
                 </div>
                 <div className={styles.itemDetails}>
                   <h3>{item.name}</h3>
-                  <p>Qtd: {item.quantity}</p>
+                  <p>Qty: {item.quantity}</p>
                 </div>
                 <div className={styles.itemPrice}>
-                  {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(item.price * item.quantity)}
+                  {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(item.price * item.quantity)}
                 </div>
                 <button onClick={() => removeItem(item.id, item.variationId)} className={styles.btnRemove}>
-                  Remover
+                  Remove
                 </button>
               </div>
             ))}
           </div>
 
           <div className={styles.summary}>
-            <h3>Resumo da Compra</h3>
+            <h3>Order Summary</h3>
             <div className={styles.summaryRow}>
               <span>Subtotal</span>
-              <span>{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(total)}</span>
+              <span>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(total)}</span>
             </div>
             
             <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
@@ -99,25 +99,25 @@ export default function CartPage() {
                 type="text" 
                 value={couponCode} 
                 onChange={(e) => setCouponCode(e.target.value.toUpperCase())} 
-                placeholder="Código de desconto" 
+                placeholder="Discount code" 
                 style={{ flex: 1, padding: '0.5rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)' }}
               />
               <button onClick={handleApplyCoupon} style={{ padding: '0.5rem 1rem', backgroundColor: 'var(--surface-hover)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border)', cursor: 'pointer' }}>
-                Aplicar
+                Apply
               </button>
             </div>
             {couponMessage && <div style={{ fontSize: '0.85rem', color: discount > 0 ? 'green' : 'red', marginBottom: '1rem' }}>{couponMessage}</div>}
 
             <div className={styles.summaryRow}>
-              <span>Desconto</span>
+              <span>Discount</span>
               <span style={{ color: discount > 0 ? 'green' : 'inherit' }}>
-                - {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(discount)}
+                - {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(discount)}
               </span>
             </div>
             <hr className={styles.divider} />
             <div className={`${styles.summaryRow} ${styles.total}`}>
               <span>Total</span>
-              <span>{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Math.max(0, total - discount))}</span>
+              <span>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(Math.max(0, total - discount))}</span>
             </div>
             
             <button 
@@ -125,10 +125,10 @@ export default function CartPage() {
               onClick={handleCheckout}
               disabled={isCheckingOut}
             >
-              {isCheckingOut ? "Processando..." : "Finalizar Compra"}
+              {isCheckingOut ? "Processing..." : "Checkout"}
             </button>
             <button className={styles.btnClear} onClick={clearCart}>
-              Esvaziar Carrinho
+              Empty Cart
             </button>
           </div>
         </div>

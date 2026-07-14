@@ -70,7 +70,7 @@ export default async function ProductDetails({ params }: { params: Promise<{ id:
                 priority
               />
             ) : (
-              <div className={styles.placeholderImage}>Sem Imagem</div>
+              <div className={styles.placeholderImage}>No Image</div>
             )}
           </div>
         </div>
@@ -84,24 +84,24 @@ export default async function ProductDetails({ params }: { params: Promise<{ id:
           </div>
           
           <p className={styles.price}>
-            {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)}
+            {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(product.price)}
           </p>
 
           {averageRating && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
               <span style={{ color: '#fbbf24', fontSize: '1.2rem' }}>★</span>
               <span style={{ fontWeight: 600 }}>{averageRating}</span>
-              <span style={{ color: 'var(--text-muted)' }}>({product.reviews.length} avaliações)</span>
+              <span style={{ color: 'var(--text-muted)' }}>({product.reviews.length} reviews)</span>
             </div>
           )}
           
           <div className={styles.description}>
-            <h3>Sobre este projeto</h3>
+            <h3>About this project</h3>
             <p>{product.description}</p>
           </div>
           
           <div className={styles.stock}>
-            Disponibilidade: <strong>{product.stock > 0 ? `${product.stock} em estoque` : 'Esgotado'}</strong>
+            Availability: <strong>{product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</strong>
           </div>
           
           <div className={styles.actions}>
@@ -111,7 +111,7 @@ export default async function ProductDetails({ params }: { params: Promise<{ id:
               <ReviewForm productId={product.id} existingReview={userExistingReview} />
             ) : (
               <div style={{ marginTop: '2rem', padding: '1rem', background: 'var(--surface-hover)', borderRadius: 'var(--radius-md)', textAlign: 'center' }}>
-                <p style={{ color: 'var(--text-muted)' }}>Faça login para deixar uma avaliação.</p>
+                <p style={{ color: 'var(--text-muted)' }}>Log in to leave a review.</p>
               </div>
             )}
           </div>
@@ -120,15 +120,15 @@ export default async function ProductDetails({ params }: { params: Promise<{ id:
 
       {product.reviews.length > 0 && (
         <div style={{ marginTop: '4rem' }}>
-          <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Avaliações dos Clientes</h2>
+          <h2 style={{ fontSize: '1.5rem', marginBottom: '1.5rem' }}>Customer Reviews</h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {product.reviews.map(review => (
               <div key={review.id} style={{ padding: '1.5rem', background: 'var(--surface)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                  <span style={{ fontWeight: 600 }}>{review.user.name || 'Cliente'}</span>
+                  <span style={{ fontWeight: 600 }}>{review.user.name || 'Customer'}</span>
                   <span style={{ color: '#fbbf24' }}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
                 </div>
-                <p style={{ color: 'var(--text-muted)' }}>{review.comment || 'Sem comentário.'}</p>
+                <p style={{ color: 'var(--text-muted)' }}>{review.comment || 'No comment.'}</p>
               </div>
             ))}
           </div>

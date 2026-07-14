@@ -35,13 +35,13 @@ export default async function AddressesPage() {
 
   return (
     <div className={styles.container}>
-      <Link href="/profile" className={styles.backLink}>&larr; Voltar ao Perfil</Link>
-      <h1 className={styles.title}>Meus Endereços</h1>
+      <Link href="/profile" className={styles.backLink}>&larr; Back to Profile</Link>
+      <h1 className={styles.title}>My Addresses</h1>
 
       <div className={styles.grid}>
         <div className={styles.listSection}>
           {addresses.length === 0 ? (
-            <p className={styles.empty}>Você não tem nenhum endereço salvo.</p>
+            <p className={styles.empty}>You have no saved addresses.</p>
           ) : (
             addresses.map(addr => (
               <div key={addr.id} className={`${styles.card} glass`}>
@@ -56,27 +56,27 @@ export default async function AddressesPage() {
 
         <div className={styles.formSection}>
           <div className={`${styles.card} glass`}>
-            <h3>Adicionar Novo Endereço</h3>
+            <h3>Add New Address</h3>
             <form action={addAddress} className={styles.form}>
               <div className={styles.inputGroup}>
-                <label>Rua e Número</label>
+                <label>Street and Number</label>
                 <input type="text" name="street" required className={styles.input} />
               </div>
               <div className={styles.row}>
                 <div className={styles.inputGroup}>
-                  <label>Cidade</label>
+                  <label>City</label>
                   <input type="text" name="city" required className={styles.input} />
                 </div>
                 <div className={styles.inputGroup}>
-                  <label>Estado</label>
+                  <label>State</label>
                   <input type="text" name="state" required className={styles.input} />
                 </div>
               </div>
               <div className={styles.inputGroup}>
-                <label>CEP</label>
+                <label>ZIP Code</label>
                 <input type="text" name="zipCode" required className={styles.input} />
               </div>
-              <button type="submit" className={styles.btnPrimary}>Salvar Endereço</button>
+              <button type="submit" className={styles.btnPrimary}>Save Address</button>
             </form>
           </div>
         </div>

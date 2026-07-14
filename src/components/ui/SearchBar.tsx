@@ -59,7 +59,7 @@ export default function SearchBar() {
       <form onSubmit={handleSubmit} style={{ display: 'flex', width: '100%' }}>
         <input
           type="text"
-          placeholder="Buscar projetos, sistemas..."
+          placeholder="Search projects, systems..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           style={{
@@ -137,7 +137,7 @@ export default function SearchBar() {
               backgroundColor: 'rgba(59, 130, 246, 0.05)'
             }}
           >
-            Ver todos os resultados
+            See all results
           </div>
         </div>
       )}

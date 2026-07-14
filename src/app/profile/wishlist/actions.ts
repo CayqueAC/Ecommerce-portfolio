@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 
 export async function toggleWishlist(productId: string) {
   const session = await getServerSession(authOptions);
-  if (!session) return { error: "Precisa estar logado" };
+  if (!session) return { error: "Must be logged in" };
 
   const existing = await prisma.wishlist.findUnique({
     where: {

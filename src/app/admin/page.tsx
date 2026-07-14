@@ -14,30 +14,30 @@ export default async function AdminDashboard() {
         <h1>Dashboard</h1>
         <div className={styles.actions}>
           <Link href="/admin/products/new" className={styles.btnPrimary}>
-            + Novo Produto
+            + New Product
           </Link>
           <Link href="/admin/products/import" className={`${styles.btnPrimary} ${styles.btnSecondary}`}>
-            Importar via CSV
+            Import via CSV
           </Link>
         </div>
       </div>
 
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <h3>Total de Produtos</h3>
+          <h3>Total Products</h3>
           <p className={styles.statValue}>{products.length}</p>
         </div>
       </div>
 
       <div className={styles.tableContainer}>
-        <h2>Seus Produtos</h2>
+        <h2>Your Products</h2>
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>Imagem</th>
-              <th>Nome</th>
-              <th>Preço</th>
-              <th>Estoque</th>
+              <th>Image</th>
+              <th>Name</th>
+              <th>Price</th>
+              <th>Stock</th>
             </tr>
           </thead>
           <tbody>
@@ -53,7 +53,7 @@ export default async function AdminDashboard() {
                   </div>
                 </td>
                 <td>{product.name}</td>
-                <td>{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)}</td>
+                <td>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(product.price)}</td>
                 <td>{product.stock}</td>
               </tr>
             ))}

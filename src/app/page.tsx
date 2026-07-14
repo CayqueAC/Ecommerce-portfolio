@@ -35,15 +35,15 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
-            Bem-vindo ao <span>PortfolioMarket</span>
+            Welcome to <span>PortfolioMarket</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Encontre os melhores projetos, templates e sistemas para impulsionar seu negócio.
-            Feito com Next.js, Prisma e muito ❤️.
+            Find the best projects, templates, and systems to boost your business.
+            Built with Next.js, Prisma, and lots of ❤️.
           </p>
           <div className={styles.heroActions}>
-            <Link href="#produtos" className={styles.btnPrimary}>Explorar Produtos</Link>
-            <Link href="/admin" className={styles.btnSecondary}>Área do Admin</Link>
+            <Link href="#produtos" className={styles.btnPrimary}>Explore Products</Link>
+            <Link href="/admin" className={styles.btnSecondary}>Admin Area</Link>
           </div>
         </div>
       </section>
@@ -51,12 +51,12 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       {/* Products Section */}
       <section id="produtos" className={styles.productsSection}>
         <div className={styles.sectionHeader}>
-          <h2>Nossos Produtos</h2>
+          <h2>Our Products</h2>
         </div>
 
         <div className={styles.categories}>
           <Link href="/#produtos" className={`${styles.categoryPill} ${!categoryFilter ? styles.active : ''}`}>
-            Todos
+            All
           </Link>
           {categories.map(cat => (
             <Link 
@@ -71,7 +71,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
         
         <div className={styles.productGrid}>
           {products.length === 0 ? (
-            <p className={styles.empty}>Nenhum produto encontrado. Adicione alguns no painel de administração.</p>
+            <p className={styles.empty}>No products found. Add some in the admin panel.</p>
           ) : (
             products.map(product => (
               <Link href={`/products/${product.id}`} key={product.id} className={`${styles.productCard} glass`}>
@@ -79,7 +79,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                   {product.imageUrl ? (
                     <Image src={product.imageUrl} alt={product.name} fill className={styles.image} />
                   ) : (
-                    <div className={styles.placeholderImage}>Sem Imagem</div>
+                    <div className={styles.placeholderImage}>No Image</div>
                   )}
                   <div style={{ position: 'absolute', top: '0.5rem', right: '0.5rem', background: 'var(--glass-bg)', borderRadius: '50%', backdropFilter: 'blur(4px)' }}>
                     <WishlistButton productId={product.id} initialIsWishlisted={userWishlistIds.includes(product.id)} />
@@ -90,9 +90,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
                   <p className={styles.description}>{product.description}</p>
                   <div className={styles.productFooter}>
                     <span className={styles.price}>
-                      {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(product.price)}
+                      {new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(product.price)}
                     </span>
-                    <button className={styles.btnAddToCart}>Adicionar</button>
+                    <button className={styles.btnAddToCart}>Add</button>
                   </div>
                 </div>
               </Link>
